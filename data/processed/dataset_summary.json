@@ -1,0 +1,21 @@
+{
+  "n_randomized": 200000,
+  "n_control": 99924,
+  "n_treatment": 100076,
+  "n_excluded_bots": 2450,
+  "n_analysis": 197550,
+  "n_analysis_control": 98681,
+  "n_analysis_treatment": 98869,
+  "exposure_rate_treatment": 0.9195211639154243,
+  "conversion_control": 0.10208652121482352,
+  "conversion_treatment": 0.10625170680395271,
+  "gmv_per_user_control": 50.06734538563656,
+  "gmv_per_user_treatment": 52.9646047800625,
+  "gmv_sd_control": 195.57674806096384,
+  "gmv_sd_treatment": 202.53010081467488,
+  "experiment_days": 14,
+  "start_date": "2026-03-02",
+  "end_date": "2026-03-15",
+  "pre_start_date": "2026-02-02",
+  "pre_end_date": "2026-03-01"
+}

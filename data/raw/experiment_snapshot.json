@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-12T10:36:35",
+  "seed": 42,
+  "n_users": 200000,
+  "start_date": "2026-03-02",
+  "end_date": "2026-03-15",
+  "n_days": 14,
+  "project": {
+    "name": "cart_bundle_nudge_ab",
+    "seed": 42,
+    "n_users": 200000,
+    "start_date": "2026-03-02",
+    "end_date": "2026-03-15",
+    "pre_start_date": "2026-02-02",
+    "pre_end_date": "2026-03-01",
+    "assignment_salt": "cart_bundle_v1"
+  },
+  "experiment": {
+    "split": 0.5,
+    "alpha": 0.05,
+    "power": 0.8,
+    "mde_relative": 0.05,
+    "primary_metric": "gmv_per_user",
+    "secondary_metrics": [
+      "conversion_rate",
+      "aov",
+      "orders_per_user",
+      "add_to_cart_rate",
+      "items_per_order"
+    ],
+    "guardrail_metrics": [
+      "refund_rate",
+      "complaint_rate",
+      "latency_ms"
+    ],
+    "noninferiority_margins": {
+      "refund_rate": 0.012,
+      "complaint_rate": 0.003,
+      "latency_ms": 50
+    },
+    "cuped_covariates": [
+      "pre_gmv_28d",
+      "pre_orders_28d",
+      "pre_add_to_cart_28d",
+      "pre_purchase_28d"
+    ],
+    "bootstrap_reps": 800,
+    "bayes_draws": 100000,
+    "n_looks": 14,
+    "alpha_spending": "obf",
+    "exposure_rate_treatment": 0.92,
+    "bot_rate": 0.012
+  },
+  "simulation": {
+    "new_user_rate": 0.25,
+    "city_probs": [
+      0.3,
+      0.45,
+      0.25
+    ],
+    "device_probs": [
+      0.4,
+      0.45,
+      0.15
+    ],
+    "pre_intercept": -1.65,
+    "conv_intercept": -3.18,
+    "effect_base": 0.0032,
+    "effect_new_user": 0.005,
+    "effect_price_sensitive": 0.0018,
+    "week1_multiplier": 1.35,
+    "week2_multiplier": 0.65,
+    "aov_median": 245.0,
+    "aov_sigma": 0.55,
+    "aov_treatment_lift": 0.012,
+    "items_base_lambda": 2.0,
+    "items_treatment_effect": 0.1,
+    "atc_intercept": -1.15,
+    "atc_treatment_effect": 0.018,
+    "refund_base": 0.065,
+    "refund_treatment_effect": 0.001,
+    "complaint_base": 0.009,
+    "complaint_treatment_effect": 0.0012,
+    "latency_base": 420.0,
+    "latency_sd": 110.0,
+    "latency_treatment_effect": 15.0
+  }
+}

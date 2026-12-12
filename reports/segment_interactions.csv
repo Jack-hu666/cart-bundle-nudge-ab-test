@@ -1,0 +1,11 @@
+segment,segment_label,metric,metric_label,interaction_p
+new_user,新客/老客,conversion_rate,购买转化率,0.008155887152349162
+new_user,新客/老客,gmv_per_user,人均 GMV,0.03907522212405841
+city_group,城市等级,conversion_rate,购买转化率,0.47280831420615643
+city_group,城市等级,gmv_per_user,人均 GMV,0.27916584812191797
+device,设备,conversion_rate,购买转化率,0.4854204731852747
+device,设备,gmv_per_user,人均 GMV,0.6586277574500338
+price_sensitivity_group,价格敏感度,conversion_rate,购买转化率,0.793942754671179
+price_sensitivity_group,价格敏感度,gmv_per_user,人均 GMV,0.5102200052203312
+pre_purchase_group,实验前是否购买,conversion_rate,购买转化率,0.43683674909353865
+pre_purchase_group,实验前是否购买,gmv_per_user,人均 GMV,0.015216193866528055

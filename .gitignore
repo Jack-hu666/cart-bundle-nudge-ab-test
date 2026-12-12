@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+
+# 大数据产物
+data/raw/*.csv
+data/interim/
+data/processed/*.csv
+
+# 小体积报告与图表保留
+!reports/figures/.gitkeep

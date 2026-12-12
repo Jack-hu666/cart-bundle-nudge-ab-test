@@ -1,0 +1,116 @@
+# =============================================================================
+# 项目全局配置：业务假设、实验参数、仿真 DGP 参数集中管理
+# 修改口径只改这里，代码里不写魔法数字
+# =============================================================================
+
+project:
+  name: cart_bundle_nudge_ab
+  seed: 42
+  # 实验周期：2026-03-02 ~ 2026-03-15（14 天，含两个完整周末）
+  n_users: 200000
+  start_date: "2026-03-02"
+  end_date: "2026-03-15"
+  # 实验前 28 天：用于 CUPED / 分群 / 平衡性检查
+  pre_start_date: "2026-02-02"
+  pre_end_date: "2026-03-01"
+  assignment_salt: "cart_bundle_v1"
+
+experiment:
+  split: 0.50
+  alpha: 0.05
+  power: 0.80
+  # 预注册的最小可检测效应（相对值）：主指标人均 GMV 提升 5%
+  mde_relative: 0.05
+  primary_metric: gmv_per_user
+  secondary_metrics:
+    - conversion_rate
+    - aov
+    - orders_per_user
+    - add_to_cart_rate
+    - items_per_order
+  guardrail_metrics:
+    - refund_rate
+    - complaint_rate
+    - latency_ms
+  # 非劣效界值：上限为业务可接受的最大恶化幅度
+  noninferiority_margins:
+    refund_rate: 0.012        # 退款率恶化不超过 1.2pp（基线 6.6% → 7.8%）
+    complaint_rate: 0.003     # 客诉率恶化不超过 0.3pp
+    latency_ms: 50            # 页面延迟恶化不超过 50ms
+  cuped_covariates:
+    - pre_gmv_28d
+    - pre_orders_28d
+    - pre_add_to_cart_28d
+    - pre_purchase_28d
+  bootstrap_reps: 800
+  bayes_draws: 100000
+  n_looks: 14
+  alpha_spending: obf          # Lan-DeMets O'Brien-Fleming
+  # 实验组中真正看到凑单提示的比例（曝光率 < 100% → ITT 被稀释）
+  exposure_rate_treatment: 0.92
+  bot_rate: 0.012              # 非人类流量占比，预注册剔除
+
+business:
+  # 收益测算口径：自营电商，按毛利而非平台佣金
+  annual_active_users: 8000000
+  gross_margin_rate: 0.25
+  coupon_face_value: 15.0      # 满 199 减 15
+  coupon_redemption_rate: 0.15
+  one_time_cost: 400000        # 前端/推荐/埋点改造一次性投入
+  annual_maintenance_cost: 150000
+  rollout_share: 1.0
+  # 14 天实验效果外推为全年：26 个两周期
+  annualization_periods: 26
+  # 新奇效应衰减后的保守折减：只按观测效果的 60% 外推
+  persistence_discount: 0.60
+  sensitivity_margins: [0.15, 0.20, 0.25, 0.30, 0.35]
+  sensitivity_redemptions: [0.05, 0.10, 0.15, 0.20, 0.30]
+  sensitivity_rollouts: [0.25, 0.50, 0.75, 1.00]
+  sensitivity_decays: [1.00, 0.75, 0.50, 0.25]
+
+# -----------------------------------------------------------------------------
+# 仿真数据生成参数（Data Generating Process）
+# 这些系数只影响仿真数据，不影响分析方法；写在这里是为了让 DGP 可审计
+# -----------------------------------------------------------------------------
+simulation:
+  new_user_rate: 0.25
+  city_probs: [0.30, 0.45, 0.25]       # 一线 / 新一线二线 / 三线及以下
+  device_probs: [0.40, 0.45, 0.15]     # iOS / Android / PC
+
+  # 实验前 28 天购买倾向（logit 截距）
+  pre_intercept: -1.65
+  # 实验期 14 天基准转化率（logit 截距），校准后约 9%～10%
+  conv_intercept: -3.18
+
+  # 处理效应（14 天转化率的绝对提升）
+  effect_base: 0.0032                  # 所有用户基础提升 0.32pp
+  effect_new_user: 0.0050              # 新客额外 +0.50pp
+  effect_price_sensitive: 0.0018       # 高价格敏感用户额外 +0.18pp
+  week1_multiplier: 1.35               # 新奇效应：第一周更强
+  week2_multiplier: 0.65               # 第二周回落
+
+  # 客单价（对数正态）
+  aov_median: 245.0
+  aov_sigma: 0.55
+  aov_treatment_lift: 0.012            # 凑单让客单价 +1.2%
+
+  # 件数 / 加购
+  items_base_lambda: 2.0
+  items_treatment_effect: 0.10
+  atc_intercept: -1.15
+  atc_treatment_effect: 0.018
+
+  # 护栏指标
+  refund_base: 0.065
+  refund_treatment_effect: 0.001
+  complaint_base: 0.009
+  complaint_treatment_effect: 0.0012
+  latency_base: 420.0
+  latency_sd: 110.0
+  latency_treatment_effect: 15.0
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  reports: reports
+  figures: reports/figures

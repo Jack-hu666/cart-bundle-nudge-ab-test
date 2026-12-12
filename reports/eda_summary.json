@@ -1,0 +1,296 @@
+{
+  "n_users": 197550,
+  "zero_gmv_share": 0.8958289040749178,
+  "gmv_mean": 51.517353682612,
+  "gmv_sd": 199.09185857474478,
+  "gmv_median_purchasers": 317.61,
+  "gmv_p99": 959.5762000000058,
+  "gmv_p999": 2087.75353,
+  "top_0_1pct_gmv_share": 0.052895080663031786,
+  "aov_mean": 379.752980222557,
+  "aov_median": 317.61,
+  "pre_experiment_gmv_corr_pearson": 0.25719446424992726,
+  "pre_experiment_gmv_corr_spearman": 0.3528362438623485,
+  "daily": [
+    {
+      "day": 1,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 852,
+      "purchase_rate": 0.00863388088892492,
+      "purchases_per_1000": 8.633880888924919,
+      "gmv": 432100.3,
+      "gmv_per_1000": 4378.758828953902
+    },
+    {
+      "day": 1,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 856,
+      "purchase_rate": 0.008657921087499621,
+      "purchases_per_1000": 8.657921087499622,
+      "gmv": 428961.32,
+      "gmv_per_1000": 4338.683712791674
+    },
+    {
+      "day": 2,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 822,
+      "purchase_rate": 0.008329870998469817,
+      "purchases_per_1000": 8.329870998469817,
+      "gmv": 406337.78,
+      "gmv_per_1000": 4117.690132852323
+    },
+    {
+      "day": 2,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 830,
+      "purchase_rate": 0.008394946848860614,
+      "purchases_per_1000": 8.394946848860615,
+      "gmv": 440354.06,
+      "gmv_per_1000": 4453.914371542141
+    },
+    {
+      "day": 3,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 752,
+      "purchase_rate": 0.007620514587407911,
+      "purchases_per_1000": 7.620514587407911,
+      "gmv": 372956.86,
+      "gmv_per_1000": 3779.41913843597
+    },
+    {
+      "day": 3,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 782,
+      "purchase_rate": 0.007909455946757831,
+      "purchases_per_1000": 7.909455946757831,
+      "gmv": 409183.24,
+      "gmv_per_1000": 4138.640423186236
+    },
+    {
+      "day": 4,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 753,
+      "purchase_rate": 0.00763064825042308,
+      "purchases_per_1000": 7.63064825042308,
+      "gmv": 355281.85,
+      "gmv_per_1000": 3600.306543306209
+    },
+    {
+      "day": 4,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 818,
+      "purchase_rate": 0.008273574123334917,
+      "purchases_per_1000": 8.273574123334917,
+      "gmv": 405442.81,
+      "gmv_per_1000": 4100.808241208063
+    },
+    {
+      "day": 5,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 765,
+      "purchase_rate": 0.007752252206605121,
+      "purchases_per_1000": 7.752252206605121,
+      "gmv": 374331.42000000004,
+      "gmv_per_1000": 3793.348466270103
+    },
+    {
+      "day": 5,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 807,
+      "purchase_rate": 0.00816231579160303,
+      "purchases_per_1000": 8.16231579160303,
+      "gmv": 416866.80000000005,
+      "gmv_per_1000": 4216.354974764588
+    },
+    {
+      "day": 6,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 768,
+      "purchase_rate": 0.007782653195650632,
+      "purchases_per_1000": 7.7826531956506315,
+      "gmv": 379014.76,
+      "gmv_per_1000": 3840.807855615569
+    },
+    {
+      "day": 6,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 842,
+      "purchase_rate": 0.008516319574386309,
+      "purchases_per_1000": 8.516319574386308,
+      "gmv": 413847.06999999995,
+      "gmv_per_1000": 4185.812236393612
+    },
+    {
+      "day": 7,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 784,
+      "purchase_rate": 0.007944791803893353,
+      "purchases_per_1000": 7.944791803893352,
+      "gmv": 397229.94,
+      "gmv_per_1000": 4025.3943514962352
+    },
+    {
+      "day": 7,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 831,
+      "purchase_rate": 0.008405061242654421,
+      "purchases_per_1000": 8.405061242654421,
+      "gmv": 418864.78,
+      "gmv_per_1000": 4236.56333127674
+    },
+    {
+      "day": 8,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 671,
+      "purchase_rate": 0.006799687883179133,
+      "purchases_per_1000": 6.799687883179133,
+      "gmv": 327293.82,
+      "gmv_per_1000": 3316.685278827738
+    },
+    {
+      "day": 8,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 702,
+      "purchase_rate": 0.007100304443253194,
+      "purchases_per_1000": 7.100304443253194,
+      "gmv": 353464.98,
+      "gmv_per_1000": 3575.0840000404573
+    },
+    {
+      "day": 9,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 639,
+      "purchase_rate": 0.00647541066669369,
+      "purchases_per_1000": 6.47541066669369,
+      "gmv": 311083.92000000004,
+      "gmv_per_1000": 3152.4196147181324
+    },
+    {
+      "day": 9,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 681,
+      "purchase_rate": 0.006887902173583226,
+      "purchases_per_1000": 6.887902173583226,
+      "gmv": 327758.1,
+      "gmv_per_1000": 3315.0744925102913
+    },
+    {
+      "day": 10,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 660,
+      "purchase_rate": 0.006688217590012262,
+      "purchases_per_1000": 6.688217590012262,
+      "gmv": 328373.02,
+      "gmv_per_1000": 3327.62152795371
+    },
+    {
+      "day": 10,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 638,
+      "purchase_rate": 0.006452983240449484,
+      "purchases_per_1000": 6.452983240449484,
+      "gmv": 295090.80999999994,
+      "gmv_per_1000": 2984.6646572737654
+    },
+    {
+      "day": 11,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 637,
+      "purchase_rate": 0.00645514334066335,
+      "purchases_per_1000": 6.45514334066335,
+      "gmv": 309399.93000000005,
+      "gmv_per_1000": 3135.3546275372164
+    },
+    {
+      "day": 11,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 699,
+      "purchase_rate": 0.0070699612618717695,
+      "purchases_per_1000": 7.06996126187177,
+      "gmv": 362836.1,
+      "gmv_per_1000": 3669.867198009487
+    },
+    {
+      "day": 12,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 608,
+      "purchase_rate": 0.0061612671132234165,
+      "purchases_per_1000": 6.161267113223417,
+      "gmv": 292294.59,
+      "gmv_per_1000": 2962.0148762173067
+    },
+    {
+      "day": 12,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 657,
+      "purchase_rate": 0.006645156722531835,
+      "purchases_per_1000": 6.645156722531834,
+      "gmv": 321111.66000000003,
+      "gmv_per_1000": 3247.849781023375
+    },
+    {
+      "day": 13,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 693,
+      "purchase_rate": 0.007022628469512875,
+      "purchases_per_1000": 7.022628469512875,
+      "gmv": 333566.43999999994,
+      "gmv_per_1000": 3380.2498961299534
+    },
+    {
+      "day": 13,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 653,
+      "purchase_rate": 0.006604699147356603,
+      "purchases_per_1000": 6.604699147356603,
+      "gmv": 305563.01,
+      "gmv_per_1000": 3090.5846119612825
+    },
+    {
+      "day": 14,
+      "arm": "control",
+      "n_users": 98681,
+      "purchases": 670,
+      "purchase_rate": 0.006789554220163962,
+      "purchases_per_1000": 6.7895542201639625,
+      "gmv": 321431.07999999996,
+      "gmv_per_1000": 3257.274247322179
+    },
+    {
+      "day": 14,
+      "arm": "treatment",
+      "n_users": 98869,
+      "purchases": 709,
+      "purchase_rate": 0.00717110519980985,
+      "purchases_per_1000": 7.171105199809849,
+      "gmv": 337212.77,
+      "gmv_per_1000": 3410.7027480807938
+    }
+  ]
+}

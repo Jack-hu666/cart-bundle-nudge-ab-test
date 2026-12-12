@@ -1,0 +1,240 @@
+{
+  "decision_code": "ship_full",
+  "decision_label": "全量上线，保留 5% 长期 holdout 与成本熔断",
+  "reason": "主指标显著为正、CUPED 结论一致、护栏非劣、第二周效应仍为正；但第二周效应未达显著且低于盈亏平衡所需持久性，建议全量上线，同时保留 5% 长期 holdout 并设置优惠券成本/退款率熔断。",
+  "checks": {
+    "srm_pass": true,
+    "primary_win": true,
+    "cuped_consistent": true,
+    "guardrails_pass": true,
+    "week2_positive": true,
+    "novelty_decay_gmv": 0.6430028732826883
+  },
+  "base": {
+    "raw_effect_14d": 2.8972593944259444,
+    "raw_se": 0.8958191569818533,
+    "effect_ci_low": 1.1414753407697045,
+    "effect_ci_high": 4.653043448082184,
+    "treatment_conversion": 0.10625170680395271,
+    "exposure_rate": 0.9194085102509381,
+    "cuped_effect": 2.671301229016514,
+    "cuped_p": 0.0018000117765294174,
+    "week2_effect": 0.7622074201932136,
+    "week2_p": 0.20486674268516114
+  },
+  "business": {
+    "conservative_raw_effect_x_persistence": {
+      "annual_incremental_gmv": 361577972.42435783,
+      "gross_profit": 90394493.10608946,
+      "annual_coupon_cost": 45718322.58126507,
+      "fixed_cost_year1": 550000.0,
+      "net_contribution_year1": 44126170.52482439,
+      "net_contribution_steady": 44526170.52482439,
+      "roi_year1": 0.9537015405588082,
+      "roi_gross_year1": 1.953701540558808,
+      "coupon_per_user_14d": 0.21979962779454362
+    },
+    "observed_effect_no_discount": {
+      "annual_incremental_gmv": 602629954.0405965,
+      "gross_profit": 150657488.51014912,
+      "annual_coupon_cost": 45718322.58126507,
+      "fixed_cost_year1": 550000.0,
+      "net_contribution_year1": 104389165.92888406,
+      "net_contribution_steady": 104789165.92888406,
+      "roi_year1": 2.256169234264681,
+      "roi_gross_year1": 3.256169234264681,
+      "coupon_per_user_14d": 0.21979962779454362
+    },
+    "week2_effect_no_discount": {
+      "annual_incremental_gmv": 158539143.40018845,
+      "gross_profit": 39634785.85004711,
+      "annual_coupon_cost": 45718322.58126507,
+      "fixed_cost_year1": 550000.0,
+      "net_contribution_year1": -6633536.731217958,
+      "net_contribution_steady": -6233536.731217958,
+      "roi_year1": -0.1433710227892291,
+      "roi_gross_year1": 0.8566289772107709,
+      "coupon_per_user_14d": 0.21979962779454362
+    },
+    "breakeven": {
+      "breakeven_persistence_discount": 0.30710934477145607,
+      "breakeven_redemption_rate": 0.2947762123590254
+    },
+    "assumptions": {
+      "annual_active_users": 8000000,
+      "gross_margin_rate": 0.25,
+      "coupon_face_value": 15.0,
+      "coupon_redemption_rate": 0.15,
+      "one_time_cost": 400000,
+      "annual_maintenance_cost": 150000,
+      "annualization_periods": 26,
+      "persistence_discount": 0.6,
+      "rollout_share": 1.0
+    },
+    "uncertainty": {
+      "net_contribution_q05": -3011078.9846010315,
+      "net_contribution_median": 44009872.44497173,
+      "net_contribution_q95": 89299445.20102642,
+      "prob_net_positive": 0.9382
+    }
+  },
+  "uplift": {
+    "qini_gain_model": 0.516208197675577,
+    "qini_gain_constant": 0.034123868871426564,
+    "top30_vs_bottom30": 0.011916835865849407
+  },
+  "sequential": {
+    "conversion_first_cross": 9,
+    "gmv_first_cross": 7
+  },
+  "next_steps": [
+    "全量上线后保留 5% 长期 holdout，按周监控主指标与护栏。",
+    "用 uplift 模型做差异化投放：优先新客与高价格敏感用户，降低无效曝光。",
+    "设置熔断：退款率较基线上升 ≥1.2pp、客诉率 ≥0.3pp 或延迟 ≥50ms 时暂停扩量；优惠券核销成本超预算 20% 时自动降级。",
+    "第 4 周复测：若长期效应对应的持久性低于 30.7% 的盈亏平衡点，回滚并重新设计优惠力度。"
+  ],
+  "sensitivity": [
+    {
+      "parameter": "毛利",
+      "value": 0.15,
+      "net_contribution": 7968373.282388605,
+      "roi": 0.1722209243352849
+    },
+    {
+      "parameter": "毛利",
+      "value": 0.2,
+      "net_contribution": 26047271.903606497,
+      "roi": 0.5629612324470465
+    },
+    {
+      "parameter": "毛利",
+      "value": 0.25,
+      "net_contribution": 44126170.52482439,
+      "roi": 0.9537015405588082
+    },
+    {
+      "parameter": "毛利",
+      "value": 0.3,
+      "net_contribution": 62205069.14604228,
+      "roi": 1.3444418486705698
+    },
+    {
+      "parameter": "毛利",
+      "value": 0.35,
+      "net_contribution": 80283967.76726016,
+      "roi": 1.7351821567823313
+    },
+    {
+      "parameter": "核销率",
+      "value": 0.05,
+      "net_contribution": 74605052.24566776,
+      "roi": 4.724996464737083
+    },
+    {
+      "parameter": "核销率",
+      "value": 0.1,
+      "net_contribution": 59365611.38524607,
+      "roi": 1.913237219418311
+    },
+    {
+      "parameter": "核销率",
+      "value": 0.15,
+      "net_contribution": 44126170.52482439,
+      "roi": 0.9537015405588082
+    },
+    {
+      "parameter": "核销率",
+      "value": 0.2,
+      "net_contribution": 28886729.66440267,
+      "roi": 0.4696436359905868
+    },
+    {
+      "parameter": "核销率",
+      "value": 0.3,
+      "net_contribution": -1592152.0564406812,
+      "roi": -0.017308513139353283
+    },
+    {
+      "parameter": "放量比例",
+      "value": 0.25,
+      "net_contribution": 10619042.631206097,
+      "roi": 0.8864285775610928
+    },
+    {
+      "parameter": "放量比例",
+      "value": 0.5,
+      "net_contribution": 21788085.262412194,
+      "roi": 0.9307503584560701
+    },
+    {
+      "parameter": "放量比例",
+      "value": 0.75,
+      "net_contribution": 32957127.893618286,
+      "roi": 0.9459907580534948
+    },
+    {
+      "parameter": "放量比例",
+      "value": 1.0,
+      "net_contribution": 44126170.52482439,
+      "roi": 0.9537015405588082
+    },
+    {
+      "parameter": "效果持久性",
+      "value": 1.0,
+      "net_contribution": 104389165.92888406,
+      "roi": 2.256169234264681
+    },
+    {
+      "parameter": "效果持久性",
+      "value": 0.75,
+      "net_contribution": 66724793.80134675,
+      "roi": 1.44212692569851
+    },
+    {
+      "parameter": "效果持久性",
+      "value": 0.5,
+      "net_contribution": 29060421.67380949,
+      "roi": 0.6280846171323404
+    },
+    {
+      "parameter": "效果持久性",
+      "value": 0.25,
+      "net_contribution": -8603950.45372779,
+      "roi": -0.18595769143382979
+    }
+  ],
+  "business_table": [
+    {
+      "item": "14 天人均增量 GMV（原始 ITT）",
+      "value": 2.8972593944259444
+    },
+    {
+      "item": "14 天人均增量 GMV（×持久性折减）",
+      "value": 1.7383556366555666
+    },
+    {
+      "item": "全年增量 GMV",
+      "value": 361577972.42435783
+    },
+    {
+      "item": "全年毛利",
+      "value": 90394493.10608946
+    },
+    {
+      "item": "全年优惠券成本",
+      "value": -45718322.58126507
+    },
+    {
+      "item": "首年固定成本",
+      "value": -550000.0
+    },
+    {
+      "item": "首年净贡献",
+      "value": 44126170.52482439
+    },
+    {
+      "item": "稳态净贡献（不含一次性）",
+      "value": 44526170.52482439
+    }
+  ]
+}
