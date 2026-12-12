@@ -58,7 +58,7 @@ seq = json.load(open(R / "sequential.json", encoding="utf-8"))
 seg = json.load(open(R / "segments.json", encoding="utf-8"))
 upl = json.load(open(R / "uplift.json", encoding="utf-8"))
 dec = json.load(open(R / "decision.json", encoding="utf-8"))
-print("项目根目录:", ROOT)
+print("项目根目录:", ROOT.name)
 print("主指标:", results["meta"]["primary_metric"], "| alpha:", results["meta"]["alpha"])
 """),
         md("""
